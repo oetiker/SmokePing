@@ -149,7 +149,7 @@ sub pingone ($){
     while (<$outh>){
         chomp;
         $self->do_debug("Received: $outh");
-        next unless /^\S+\s+:\s+[\d\.]/; #filter out error messages from tcpping
+        next unless /^\S+\s+:\s+[-\d\.]/; #filter out error messages from tcpping
         @times = split /\s+/;
         my $ip = shift @times;
         next unless ':' eq shift @times; #drop the colon
